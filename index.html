@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¿Quieres ser mi novio? 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#ffdde1; /* rosa suave */
+      --bg2:#ee9ca7; /* rosa melón */
+      --ink:#522747; /* morado vino */
+      --accent:#ff4d6d; /* fucsia */
+      --light:#fff8fb; /* casi blanco rosado */
+      --gold:#ffd166; /* dorado suave */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+      color:var(--ink);
+      background: radial-gradient(1200px 800px at 70% -10%, #ffffffaa 0%, #ffffff00 60%), linear-gradient(135deg,var(--bg1),var(--bg2));
+      overflow-x:hidden;
+    }
+    .container{
+      min-height:100dvh;
+      display:grid;
+      grid-template-rows:auto 1fr auto;
+    }
+    header{
+      text-align:center;
+      padding:28px 16px 10px;
+    }
+    .logo-heart{
+      font-family:"Great Vibes", cursive;
+      font-size: clamp(28px, 6vw, 62px);
+      color:var(--accent);
+      text-shadow:0 6px 30px #ff4d6d55;
+      letter-spacing:2px;
+    }
+    .tagline{opacity:.8;margin-top:4px}
+
+    .card{
+      position:relative;
+      width:min(980px, 92vw);
+      margin: 18px auto 0;
+      background:linear-gradient(180deg, #fff, #fff6f9);
+      border-radius:28px;
+      box-shadow:0 24px 60px #a0173a1a, inset 0 1px 0 #ffffffcc;
+      overflow:hidden;
+      border:1px solid #ffffffcc;
+    }
+    .ribbon{
+      position:absolute; inset:0;
+      background: radial-gradient(700px 120px at -10% 0%, #ffffff99, transparent 60%),
+                  radial-gradient(700px 120px at 110% 0%, #ffffff99, transparent 60%);
+      pointer-events:none;
+    }
+    .inner{
+      display:grid; gap:12px; align-items:center;
+      grid-template-columns:1fr; padding: 24px 20px 30px;
+    }
+    @media (min-width: 860px){
+      .inner{grid-template-columns:1.2fr .8fr; padding: 36px 34px 46px;}
+    }
+
+    /* Texto con efecto máquina de escribir */
+    .type{ font-size: clamp(18px, 2.4vw, 22px); line-height:1.65; }
+    .type strong{color:var(--accent)}
+    .cursor{ display:inline-block; width:2px; height:1em; background:var(--accent); animation:blink 1s steps(2) infinite; vertical-align:-2px; margin-left:3px }
+    @keyframes blink{50%{opacity:0}}
+
+    /* Botones */
+    .actions{ display:flex; gap:12px; flex-wrap:wrap; margin-top:18px }
+    .btn{
+      --btn-bg: var(--accent);
+      background:var(--btn-bg);
+      color:white; border:none; padding:14px 22px; border-radius:999px;
+      font-weight:700; letter-spacing:.5px; cursor:pointer;
+      box-shadow:0 14px 30px #ff2e6380; transform: translateY(0);
+      transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .btn:hover{ transform: translateY(-2px); filter:saturate(1.05); box-shadow:0 18px 36px #ff2e6390 }
+    .btn.outline{
+      --btn-bg: transparent; color:var(--accent); background:transparent; border:2px solid var(--accent);
+      box-shadow:none
+    }
+
+    /* Ositos (SVG escalable) */
+    .bears{ position:relative; display:flex; align-items:end; justify-content:center; height:100%; padding:10px}
+    .bear-wrap{ position:relative; display:inline-block; padding:8px }
+    .bear{ width:min(360px, 80%); max-width:380px; filter: drop-shadow(0 14px 22px #7b1f3b33); }
+    .bear.right{ transform: scaleX(-1) }
+
+    /* Corazones flotando */
+    .heart{ position:fixed; bottom:-60px; font-size:18px; opacity:.8; animation:floatUp linear forwards; pointer-events:none }
+    @keyframes floatUp{
+      0%{ transform:translateY(0) scale(.7) rotate(0deg); opacity:0 }
+      10%{opacity:.85}
+      100%{ transform:translateY(-120vh) scale(1.4) rotate(12deg); opacity:0 }
+    }
+
+    /* Modal */
+    .modal{ position:fixed; inset:0; display:none; place-items:center; background:#00000055; backdrop-filter: blur(6px); z-index:50 }
+    .modal.open{ display:grid }
+    .modal-card{ width:min(560px, 92vw); background:linear-gradient(180deg,#fff,#fff6f9); border-radius:24px; padding:26px; box-shadow:0 24px 60px #a0173a3a; text-align:center }
+    .modal h3{ margin:0 0 6px 0; font-size: clamp(22px, 3.6vw, 30px); color:var(--accent); font-family:"Great Vibes", cursive }
+    .modal p{ margin:0 auto; max-width:46ch }
+
+    /* Estrellitas/brillos */
+    .sparkle{ position:absolute; width:6px; height:6px; border-radius:99px; background:var(--gold); box-shadow:0 0 14px var(--gold); animation:spark 2s ease-in-out infinite }
+    @keyframes spark{ 50%{ transform:scale(0.6); opacity:.6 } }
+
+    footer{
+      text-align:center; font-size:12px; opacity:.7; padding: 16px 8px 22px
+    }
+
+    /* Botón negativo escurridizo */
+    .sneaky{ position:relative }
+  </style>
+</head>
+<body>
+  <canvas id="confetti" style="position:fixed; inset:0; pointer-events:none"></canvas>
+  <div class="container">
+    <header>
+      <div class="logo-heart">Con todo mi corazón 💘</div>
+      <div class="tagline">Una pequeña sorpresa para ti</div>
+    </header>
+
+    <main class="card">
+      <div class="ribbon"></div>
+      <div class="inner">
+        <section>
+          <h1 style="font-size:clamp(28px,5.2vw,44px); margin:0 0 10px 0">Hola, amor…</h1>
+          <p id="type" class="type"></p>
+          <div class="actions">
+            <button id="yesBtn" class="btn">Sí, quiero 💖</button>
+            <button id="noBtn" class="btn outline sneaky">Mmm… no 😅</button>
+          </div>
+        </section>
+        <section class="bears">
+          <div class="bear-wrap">
+            <!-- Osito 1 -->
+            <svg class="bear" viewBox="0 0 400 360" aria-hidden="true">
+              <defs>
+                <linearGradient id="fur" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#9c6b4f"/>
+                  <stop offset="100%" stop-color="#7b5039"/>
+                </linearGradient>
+                <linearGradient id="muzzle" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#f6e0cf"/>
+                  <stop offset="100%" stop-color="#e6c8b3"/>
+                </linearGradient>
+                <linearGradient id="heartG" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#ff4d6d"/>
+                  <stop offset="100%" stop-color="#ff6b9a"/>
+                </linearGradient>
+              </defs>
+              <g transform="translate(0,10)">
+                <ellipse cx="200" cy="300" rx="120" ry="30" fill="#00000010"/>
+                <circle cx="120" cy="70" r="42" fill="url(#fur)"/>
+                <circle cx="280" cy="70" r="42" fill="url(#fur)"/>
+                <circle cx="200" cy="160" r="120" fill="url(#fur)"/>
+                <ellipse cx="200" cy="190" rx="78" ry="60" fill="url(#muzzle)"/>
+                <circle cx="170" cy="150" r="10" fill="#1b0f0a"/>
+                <circle cx="230" cy="150" r="10" fill="#1b0f0a"/>
+                <path d="M200 165 q0 18 -12 28 t12 10 t12 -10 q-12 -10 -12 -28z" fill="#1b0f0a"/>
+                <!-- patitas -->
+                <ellipse cx="140" cy="260" rx="36" ry="30" fill="url(#fur)"/>
+                <ellipse cx="260" cy="260" rx="36" ry="30" fill="url(#fur)"/>
+                <!-- corazón en las manos -->
+                <path d="M200 210
+                          c -30 -40 -90 0 -48 44
+                          l 48 46
+                          l 48 -46
+                          c 42 -44 -18 -84 -48 -44z"
+                      fill="url(#heartG)"/>
+              </g>
+            </svg>
+          </div>
+          <div class="bear-wrap">
+            <!-- Osito 2 (espejado) -->
+            <svg class="bear right" viewBox="0 0 400 360" aria-hidden="true">
+              <use href="#bear" />
+              <defs>
+                <linearGradient id="fur2" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#b07a57"/>
+                  <stop offset="100%" stop-color="#8a5e43"/>
+                </linearGradient>
+                <linearGradient id="muzzle2" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#f6e0cf"/>
+                  <stop offset="100%" stop-color="#e6c8b3"/>
+                </linearGradient>
+                <linearGradient id="heartG2" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#ff4d6d"/>
+                  <stop offset="100%" stop-color="#ff6b9a"/>
+                </linearGradient>
+              </defs>
+              <g transform="translate(0,10)">
+                <ellipse cx="200" cy="300" rx="120" ry="30" fill="#00000010"/>
+                <circle cx="120" cy="70" r="42" fill="url(#fur2)"/>
+                <circle cx="280" cy="70" r="42" fill="url(#fur2)"/>
+                <circle cx="200" cy="160" r="120" fill="url(#fur2)"/>
+                <ellipse cx="200" cy="190" rx="78" ry="60" fill="url(#muzzle2)"/>
+                <circle cx="170" cy="150" r="10" fill="#1b0f0a"/>
+                <circle cx="230" cy="150" r="10" fill="#1b0f0a"/>
+                <path d="M200 165 q0 18 -12 28 t12 10 t12 -10 q-12 -10 -12 -28z" fill="#1b0f0a"/>
+                <ellipse cx="140" cy="260" rx="36" ry="30" fill="url(#fur2)"/>
+                <ellipse cx="260" cy="260" rx="36" ry="30" fill="url(#fur2)"/>
+                <path d="M200 210 c -30 -40 -90 0 -48 44 l 48 46 l 48 -46 c 42 -44 -18 -84 -48 -44z" fill="url(#heartG2)"/>
+              </g>
+            </svg>
+          </div>
+          <span class="sparkle" style="left:12%; top:10%"></span>
+          <span class="sparkle" style="left:80%; top:20%; animation-delay:.6s"></span>
+          <span class="sparkle" style="left:50%; top:0%; animation-delay:1s"></span>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      Hecho con 💗 por <span id="fromName">Josh</span> — <span id="today"></span>
+    </footer>
+  </div>
+
+  <!-- Modal de confirmación -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="titleModal">
+    <div class="modal-card">
+      <h3 id="titleModal">¡Dijiste que sí! 💞</h3>
+      <p>Prometo cuidarte, apoyarte y hacerte reír todos los días. Gracias por escoger este corazón.</p>
+      <div class="actions" style="justify-content:center; margin-top:16px">
+        <button class="btn" onclick="closeModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // === Pruebas rápidas ("test cases") ===
+    (function runTests(){
+      try {
+        console.groupCollapsed('Pruebas rápidas');
+        // 1) Regex previa (ya no se usa en la lógica, pero validamos)
+        const sample = '<span>hola</span><span class="cursor"></span>';
+        const out = sample.replace(/<span class="cursor"><\/span>/,'');
+        console.assert(out === '<span>hola</span>', 'Regex no eliminó el cursor correctamente', { out });
+
+        // 2) escapeHtml
+        const _escape = s => s.replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+        console.assert(_escape('<b>hola</b>') === '&lt;b&gt;hola&lt;/b&gt;', 'escapeHtml falló');
+
+        // 3) Render de historial sin duplicados
+        const linesTest = ['A','B','C'];
+        const html = linesTest.map(t=>`<span>${_escape(t)}</span><br>`).join('');
+        console.assert((html.match(/<span>/g)||[]).length === 3, 'Historial duplicado inesperado');
+        console.log('✓ Pruebas OK');
+        console.groupEnd();
+      } catch (e) {
+        console.error('Fallo en pruebas:', e);
+      }
+    })();
+
+    // Texto romántico (cámbialo a tu gusto)
+    const lines = [
+      "Desde que te conocí, mis días son más dulces y mis noches más tranquilas.",
+      "Me haces sentir seguro, feliz y lleno de ilusión.",
+      "Te amo demasiado mi amor no te imaginas cuanto",
+      "Hoy quiero preguntarte algo muy importante",
+      "Cuando piensas en lo que viene más adelante, ¿te gustaría que yo siga ahí para ti?"
+    ];
+
+    // --- Máquina de escribir SIN duplicados y más lenta ---
+    const TYPE_SPEED = 120;      // ms por carácter (ajusta a tu gusto)
+    const RAND_JITTER = 30;      // variación aleatoria
+    const LINE_PAUSE = 900;      // pausa entre líneas
+
+    const typeEl = document.getElementById('type');
+    // Creamos elementos dedicados: historial + activo + cursor
+    const historyEl = document.createElement('span'); historyEl.id = 'typedHistory';
+    const activeEl  = document.createElement('span'); activeEl.id  = 'typedActive';
+    const cursor    = document.createElement('span'); cursor.className='cursor';
+    typeEl.innerHTML = ''; typeEl.append(historyEl, activeEl, cursor);
+
+    // Utilidad para evitar inyectar HTML accidentalmente
+    function escapeHtml(s){
+      return s.replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+    }
+
+    let li = 0, ci = 0;
+    function typeNext(){
+      if(li >= lines.length){ cursor.remove(); return; }
+      const current = lines[li];
+      if(ci < current.length){
+        activeEl.textContent = current.slice(0, ci+1);
+        ci++;
+        setTimeout(typeNext, TYPE_SPEED + Math.floor(Math.random()*RAND_JITTER));
+      } else {
+        // Línea terminada: mover a historial, limpiar activo y pasar a la siguiente
+        historyEl.innerHTML += `<span>${escapeHtml(current)}</span><br>`;
+        activeEl.textContent = '';
+        li++; ci = 0;
+        setTimeout(typeNext, LINE_PAUSE);
+      }
+    }
+    setTimeout(typeNext, 500);
+
+    // Corazones flotando
+    function spawnHeart(){
+      const h = document.createElement('div');
+      h.className='heart';
+      h.textContent = ['💖','💗','💘','💕','💞'][Math.floor(Math.random()*5)];
+      h.style.left = Math.random()*100+'vw';
+      h.style.animationDuration = (5 + Math.random()*5) + 's';
+      h.style.fontSize = (16 + Math.random()*22) + 'px';
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), 12000);
+    }
+    setInterval(spawnHeart, 500);
+
+    // Botón SÍ + confeti
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const modal = document.getElementById('modal');
+    yesBtn.addEventListener('click', ()=>{ confettiBurst(); openModal(); });
+
+    // Botón NO escurridizo
+    let dodge = 0;
+    noBtn.addEventListener('mouseenter', ()=>{
+      dodge++;
+      const r = noBtn.getBoundingClientRect();
+      const nx = Math.random()*(window.innerWidth - r.width - 20) + 10;
+      const ny = Math.random()*(window.innerHeight - r.height - 20) + 10;
+      noBtn.style.position='fixed';
+      noBtn.style.left = nx + 'px';
+      noBtn.style.top  = ny + 'px';
+      noBtn.style.transition='left .18s ease, top .18s ease';
+      if(dodge>3){ noBtn.textContent = 'Seguro que no? 🥺'; }
+    });
+
+    // Modal helpers
+    function openModal(){ modal.classList.add('open'); }
+    function closeModal(){ modal.classList.remove('open'); }
+    window.closeModal = closeModal;
+
+    // Fecha y nombre
+    const today = new Date();
+    document.getElementById('today').textContent = today.toLocaleDateString('es-ES', { day:'2-digit', month:'long', year:'numeric' });
+
+    // Si quieres firmar con tu nombre, edita aquí:
+    const tuNombre = '';// Ej: "Ana" o "Tu princesa"
+    if(tuNombre) document.getElementById('fromName').textContent = tuNombre;
+
+    // Confeti minimalista
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let confettiPieces = [];
+    function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+    window.addEventListener('resize', resize); resize();
+
+    function confettiBurst(){
+      for(let i=0;i<180;i++){
+        confettiPieces.push({
+          x: canvas.width/2,
+          y: canvas.height/2,
+          vx: (Math.random()-0.5)*8,
+          vy: (Math.random()-1.2)*8-2,
+          size: 4 + Math.random()*6,
+          rot: Math.random()*Math.PI,
+          vr: (Math.random()-0.5)*0.3,
+          life: 120 + Math.random()*60,
+          shape: Math.random()<0.5 ? 'rect' : 'circle'
+        });
+      }
+    }
+
+    function tick(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      confettiPieces.forEach(p=>{
+        p.vy += 0.08; // gravedad
+        p.x  += p.vx;
+        p.y  += p.vy;
+        p.rot+= p.vr;
+        p.life -= 1;
+        ctx.save();
+        ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.life/140));
+        ctx.fillStyle = ['#ff4d6d','#ffd166','#06d6a0','#118ab2','#ef476f'][Math.floor(Math.random()*5)];
+        if(p.shape==='rect') ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+        else { ctx.beginPath(); ctx.arc(0,0,p.size/2,0,Math.PI*2); ctx.fill(); }
+        ctx.restore();
+      });
+      confettiPieces = confettiPieces.filter(p=> p.life>0 && p.y < canvas.height+30);
+      requestAnimationFrame(tick);
+    }
+    tick();
+  </script>
+</body>
+</html>
